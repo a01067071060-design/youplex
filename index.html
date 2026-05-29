@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cookflix LMS</title>
+    <link rel="preconnect" href="https://www.youtube.com" />
+    <link rel="preconnect" href="https://img.youtube.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Cookflix 홈">
+        <span class="brand-mark">C</span>
+        <span>Cookflix</span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#lessons">강의</a>
+        <a href="#progress">진도</a>
+        <a href="#notes">노트</a>
+      </nav>
+      <button class="profile-button" type="button" aria-label="학습자 메뉴">YD</button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="kicker">오늘의 간단 요리 코스</p>
+          <h1 id="hero-title">클릭하면 바로 재생되는 요리 LMS</h1>
+          <p class="hero-copy">짧은 레시피 영상 4개를 순서대로 보고, 완료 체크와 개인 노트까지 한 화면에서 관리하세요.</p>
+          <div class="hero-actions">
+            <button class="primary-action" type="button" data-play-featured>
+              <span aria-hidden="true">▶</span>
+              재생
+            </button>
+            <button class="secondary-action" type="button" data-scroll-lessons>강의 보기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="watch-band" aria-label="현재 강의 플레이어">
+        <div class="player-shell">
+          <div class="player-frame" id="playerMount" aria-label="요리 강의 플레이어"></div>
+          <aside class="lesson-panel" aria-labelledby="current-title">
+            <p class="panel-label">현재 강의</p>
+            <h2 id="current-title">초간단 집밥 레시피 1</h2>
+            <p id="current-desc">재료 손질부터 완성까지 빠르게 따라 하는 첫 번째 요리 영상입니다.</p>
+            <div class="lesson-meta">
+              <span id="current-step">1 / 4</span>
+              <span>Beginner</span>
+              <span>Recipe</span>
+            </div>
+            <div class="panel-actions">
+              <a class="watch-link" id="watchOnYoutube" href="https://www.youtube.com/watch?v=QGK6-HdUhSI" target="_blank" rel="noreferrer">YouTube에서 재생</a>
+              <button class="complete-button" type="button" data-complete-current>완료로 표시</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="lessons" class="content-section" aria-labelledby="lessons-title">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Recipe playlist</p>
+            <h2 id="lessons-title">간단 요리 강의</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="강의 필터">
+            <button class="segment active" type="button" data-filter="all">전체</button>
+            <button class="segment" type="button" data-filter="todo">미완료</button>
+            <button class="segment" type="button" data-filter="done">완료</button>
+          </div>
+        </div>
+        <div class="lesson-row" id="lessonRow"></div>
+      </section>
+
+      <section id="progress" class="dashboard" aria-labelledby="progress-title">
+        <div class="progress-card">
+          <p class="kicker">Progress</p>
+          <h2 id="progress-title">학습 진도</h2>
+          <div class="progress-ring" aria-label="전체 진도">
+            <svg viewBox="0 0 120 120" role="img" aria-labelledby="progressText">
+              <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+              <circle id="ringValue" class="ring-value" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <span id="progressText">0%</span>
+          </div>
+          <p id="progressSummary">아직 완료한 강의가 없습니다.</p>
+        </div>
+
+        <div id="notes" class="notes-panel" aria-labelledby="notes-title">
+          <div class="section-heading compact">
+            <div>
+              <p class="kicker">Notes</p>
+              <h2 id="notes-title">요리 노트</h2>
+            </div>
+            <button class="text-button" type="button" data-clear-notes>초기화</button>
+          </div>
+          <textarea id="notesArea" aria-label="요리 노트" placeholder="레시피 팁, 재료 대체, 다음에 바꿀 점"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
